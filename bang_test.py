@@ -31,7 +31,6 @@ def points_v2(amount):
 
 def _to_int(text, low, high, message):
     """Đổi chuỗi chỉ gồm chữ số thành số nguyên trong đoạn [low, high], sai thì báo ValueError(message)."""
-    # Giới hạn độ dài để chuỗi số quá dài vẫn nhận đúng thông báo của đề
     if not (text.isascii() and text.isdigit() and len(text) <= 20):
         raise ValueError(message)
     value = int(text)
@@ -45,7 +44,6 @@ def parse_case(text):
     parts = text.split()
     if len(parts) != 2:
         raise ValueError("Dòng test gồm số tiền và điểm mong đợi")
-    # Bỏ dấu chấm phân cách hàng nghìn: "500.000" và "500000" là một số tiền
     amount = _to_int(parts[0].replace(".", ""), 0, 100_000_000,
                      "Số tiền phải là số nguyên từ 0 đến 100000000")
     expected = _to_int(parts[1], 0, 20_000,
@@ -56,7 +54,6 @@ def parse_case(text):
 def add_case(cases, amounts, text):
     """Thêm một dòng test vào cuối cases; amounts là tập số tiền đang có trong bảng (cập nhật luôn). Trả dòng đã thêm."""
     amount, expected = parse_case(text)
-    # Tra trong set, không duyệt lại cả bảng
     if amount in amounts:
         raise ValueError("Số tiền đã có trong bảng: " + money(amount))
     cases.append((amount, expected))
@@ -68,7 +65,6 @@ def run_table(func, cases):
     """Chạy func với từng dòng test: trả list (số tiền, mong đợi, thực tế, đạt hay không) theo thứ tự bảng. func báo lỗi thì thực tế là chuỗi "lỗi <tên lỗi>" và dòng đó không đạt; các dòng sau vẫn chạy."""
     results = []
     for amount, expected in cases:
-        # try nằm trong vòng lặp để một dòng lỗi không làm dừng các dòng sau
         try:
             actual = func(amount)
             passed = actual == expected
@@ -86,6 +82,6 @@ def summary(results):
     for amount, _, _, passed in results:
         if passed:
             passed_count += 1
-        elif first_failed is None:  # so với None vì số tiền 0 cũng là giá trị hợp lệ
+        elif first_failed is None:
             first_failed = amount
     return passed_count, len(results), first_failed
