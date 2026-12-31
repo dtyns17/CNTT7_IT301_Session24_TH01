@@ -28,7 +28,7 @@ def show_run(name, func, cases):
 def main():
     """Vòng lặp menu: đọc lựa chọn 1-5; lỗi dữ liệu in "Lỗi: <thông báo>"."""
     cases = make_cases()
-    amounts = {amount for amount, _ in cases}  # tập số tiền để kiểm tra trùng
+    amounts = {amount for amount, _ in cases} 
 
     while True:
         show_menu()
@@ -53,7 +53,6 @@ def main():
         except ValueError as error:
             print("Lỗi:", error)
         except (EOFError, KeyboardInterrupt):
-            # Hết dữ liệu nhập hoặc bấm Ctrl+C: thoát gọn, không in traceback
             print()
             break
 
